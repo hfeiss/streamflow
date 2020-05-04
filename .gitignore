@@ -4,7 +4,7 @@ __pycache__/
 *$py.class
 ~$*
 
-/data
+# /data
 .DS_Store
 results.txt
 
