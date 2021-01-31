@@ -16,6 +16,8 @@ def get_data(site_no, begin_date='Jan 1 2010', end_date='Jan 1 2021', write_path
     url = (f'https://nwis.waterdata.usgs.gov/usa/nwis/uv/?cb_00060=on&cb_00065=on&format=rdb&'
            f'site_no={site_no}&period=&begin_date={begin_date}&end_date={end_date}')
 
+    print(f'Fetching data from:\n{url}\n')
+
     data = pd.read_csv(url, sep='\t', comment='#',
                        header=0, low_memory=False).drop(0).reset_index(drop=True)
 

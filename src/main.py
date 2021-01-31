@@ -5,14 +5,10 @@ import pandas as pd
 
 
 def main(site_no, river_name, begin_date='Jan 1 2010', end_date='Jan 1 2021',
-         write_path=None, unit='cfs', limits=None, window=4):
+         clean_path=None, unit='cfs', limits=None, window=4):
 
-    if write_path:
-        clean_path = write_path.replace('.', '_cleaned.')
-    else:
-        clean_path = None
-
-    data = g.get_data(site_no, begin_date, end_date, write_path)
+    print(f'{river_name}')
+    data = g.get_data(site_no, begin_date, end_date)
     data = c.clean_data(data, clean_path)
 
     p.plot_history(data, river_name, unit, limits, window)
@@ -20,10 +16,72 @@ def main(site_no, river_name, begin_date='Jan 1 2010', end_date='Jan 1 2021',
 
 if __name__ == '__main__':
 
-    site_no = 14222500
+    site_no = '14222500'
     river_name = 'East Fork Lewis'
-    write_path = river_name
+    clean_path = '../data/east_fork_lewis.csv'
     unit = 'cfs'
     limits = (600, 2800)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
 
-    main(site_no, river_name, write_path=write_path, unit=unit, limits=limits)
+    site_no = '09234500'
+    river_name = 'Gates of Lodore (Green)'
+    clean_path = '../data/green.csv'
+    unit = 'cfs'
+    limits = (1100, 20000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    site_no = '13336500'
+    river_name = 'Selway'
+    clean_path = '../data/selway.feather'
+    unit = 'cfs'
+    limits = (700, 35000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    site_no = '13317000'
+    river_name = 'Salmon (Main Fork)'
+    clean_path = '../data/salmon.csv'
+    unit = 'cfs'
+    limits = (2000, 30000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    site_no = '14372300'
+    river_name = 'Rogue River'
+    clean_path = '../data/rogue.csv'
+    unit = 'cfs'
+    limits = (1200, 30000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    site_no = '13309220'
+    river_name = 'Salmon (Middle Fork)'
+    clean_path = '../data/middle_fork_salmon.csv'
+    unit = 'cfs'
+    limits = (700, 10000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    site_no = '13337000'
+    river_name = 'Lochsa'
+    clean_path = '../data/lochsa.csv'
+    unit = 'cfs'
+    limits = (1500, 25000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    site_no = '13290450'
+    river_name = 'Hells Canyon'
+    clean_path = '../data/hells_canyon_snake.csv'
+    unit = 'cfs'
+    limits = (7000, 80000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    site_no = '09163500'
+    river_name = 'Westwater (Colorado)'
+    clean_path = '../data/westwater.csv'
+    unit = 'cfs'
+    limits = (2000, 30000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    site_no = '14301500'
+    river_name = 'Jordan Creek'
+    clean_path = '../data/jordan.csv'
+    unit = 'ft'
+    limits = (6, 10)
+    main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)

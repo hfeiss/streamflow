@@ -29,7 +29,7 @@ def plot_history(df, river_name, unit='cfs', limits=None, window=4):
 
     # generate summary stats
     average = pd.DataFrame(df.groupby([df.index.month, df.index.day]).describe())
-    average.drop((2, 29), inplace=True) # drop Feb 29 for leap years    
+    average.drop((2, 29), inplace=True, errors='ignore') # drop Feb 29 for leap years    
 
     # rename columns and prep for plotting
     cols = ['count', 'mean', 'std', 'min', '25%', '50%', '75%', 'max']
@@ -41,7 +41,7 @@ def plot_history(df, river_name, unit='cfs', limits=None, window=4):
     for col in cols_to_smooth:
         smoothed[col] = smooth(average[col], window)
 
-    x = np.arange(364 + window)
+    x = np.arange(len(smoothed))
     fig, ax = plt.subplots(1, 1, figsize=(12,8))
     fig.suptitle(river_name, fontsize=18)
     
@@ -103,5 +103,5 @@ def plot_history(df, river_name, unit='cfs', limits=None, window=4):
 
 if __name__ == "__main__":
 
-    df = pd.read_feather('../data/test_cleaned.feather')
-    plot_history(df, 'test', 'cfs', limits=(100, 350))
+    df = pd.read_feather('../data/selway.feather')
+    plot_history(df, 'test', 'cfs', limits=(700, 35000))
