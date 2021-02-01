@@ -56,7 +56,7 @@ def plot_history(df, river_name, unit='cfs', limits=None, window=4):
 
         # basically np.where
         running = [True if flow >= lower and flow < upper else False
-                   for flow in smoothed['mean'].values]
+                   for flow in smoothed['50%'].values]
 
         not_running = [not flow for flow in running]
 
@@ -72,12 +72,14 @@ def plot_history(df, river_name, unit='cfs', limits=None, window=4):
             color='tab:orange', linewidth=3)
     
     # shade in IQR - green light
-    ax.fill_between(x, smoothed['25%'], smoothed['mean'] + smoothed['std'],
+    # ax.fill_between(x, smoothed['25%'], smoothed['mean'] + smoothed['std'],
+    ax.fill_between(x, smoothed['25%'], smoothed['75%'],
                     label='Usually Running', alpha=0.3, color='g',
                     where=running)
 
     # shade in IQR - red light
-    ax.fill_between(x, smoothed['25%'], smoothed['mean'] + smoothed['std'],
+    # ax.fill_between(x, smoothed['25%'], smoothed['mean'] + smoothed['std'],
+    ax.fill_between(x, smoothed['25%'], smoothed['75%'],
                     label='Not Usually Running', alpha=0.3, color='r',
                     where=not_running)
 
