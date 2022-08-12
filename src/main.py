@@ -4,7 +4,7 @@ import plot_history as p
 import pandas as pd
 
 
-def main(site_no, river_name, begin_date='Jan 1 2010', end_date='Jan 1 2021',
+def main(site_no, river_name, begin_date='Jan 1 2010', end_date='Jan 1 2022',
          clean_path=None, unit='cfs', limits=None, window=4):
 
     print(river_name)
@@ -16,21 +16,97 @@ def main(site_no, river_name, begin_date='Jan 1 2010', end_date='Jan 1 2021',
 
 if __name__ == '__main__':
 
-    river_name = 'Royal Gorge'
-    data = pd.read_csv('../data/royal_gorge.csv')
-    data['datetime'] = pd.to_datetime(data['Date Time'].str[2:-1])
-    data = data[data['datetime'] > '1/1/2010']
-    print(data.head())
+    site_no = '09328990'
+    river_name = 'Cataract'
+    clean_path = '../data/cataract.csv'
     unit = 'cfs'
-    limits = (150, 7000)
-    p.plot_history(data, river_name, unit=unit, limits=limits)
-
-    site_no = '09058000'
-    river_name = 'Gore'
-    clean_path = '../data/gore.csv'
-    unit = 'cfs'
-    limits = (700, 2500)
+    limits = (3000, 100000)
     main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # site_no = '07091200'
+    # river_name = 'Arkansas'
+    # clean_path = '../data/arkansas.csv'
+    # unit = 'cfs'
+    # limits = (300, 3500)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # site_no = '09251000'
+    # river_name = 'Cross Mountian'
+    # clean_path = '../data/cross_mountian.csv'
+    # unit = 'cfs'
+    # limits = (700, 5000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # site_no = '06719505'
+    # river_name = 'Clear Creek'
+    # clean_path = '../data/clear_creek.csv'
+    # unit = 'cfs'
+    # limits = (200, 2000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # site_no = '13290450'
+    # river_name = 'Hells Canyon'
+    # clean_path = '../data/dinoaur_yampa.csv'
+    # unit = 'cfs'
+    # limits = (7000, 80000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # river_name = 'Yampa (Deerlodge > Echo)'
+    # clean_path = '../data/dinoaur_yampa.csv'
+    # unit = 'cfs'
+    # limits = ()
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # site_no = '09234500'
+    # river_name = 'Yampa (Deerlodge > Echo)'
+    # clean_path = '../data/dinoaur_yampa.csv'
+    # unit = 'cfs'
+    # limits = (1100, 20000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # site_no = '09260050'
+    # river_name = 'Green (Lodore -> Echo)'
+    # clean_path = '../data/dinosaur_green.csv'
+    # unit = 'cfs'
+    # limits = (1300, 25000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # site_no = '09315000'
+    # river_name = 'Desolation & Gray'
+    # clean_path = '../data/desolation_gray.csv'
+    # unit = 'cfs'
+    # limits = (800, 10000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # site_no = '09497500'
+    # river_name = 'Salt'
+    # clean_path = '../data/salt.csv'
+    # unit = 'cfs'
+    # limits = (800, 10000)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # site_no = '06077200'
+    # river_name = 'Smith'
+    # clean_path = '../data/smith.csv'
+    # unit = 'cfs'
+    # limits = (250, 1500)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
+
+    # river_name = 'Royal Gorge'
+    # data = pd.read_csv('../data/royal_gorge.csv')
+    # data['datetime'] = pd.to_datetime(data['Date Time'].str[2:-1])
+    # data = data[data['datetime'] > '1/1/2010']
+    # print(data.head())
+    # unit = 'cfs'
+    # limits = (150, 7000)
+    # p.plot_history(data, river_name, unit=unit, limits=limits)
+
+    # site_no = '09058000'
+    # river_name = 'Gore'
+    # clean_path = '../data/gore.csv'
+    # unit = 'cfs'
+    # limits = (700, 2500)
+    # main(site_no, river_name, clean_path=clean_path, unit=unit, limits=limits)
 
     # site_no = '09379500'
     # river_name = 'San Juan'
