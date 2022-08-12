@@ -39,13 +39,13 @@ def clean_columns(columns):
 
 def clean_rows(df):
     
-    ice = {'Ice': 0}
+    bad = {'Ice': 0, 'Ssn': np.nan}
     if 'ft' in df.columns:
-        df['ft'] = df['ft'].replace(ice).astype(float)
+        df['ft'] = df['ft'].replace(bad).astype(float)
         df['ft'].interpolate(inplace=True)
 
     if 'cfs' in df.columns:
-        df['cfs'] = df['cfs'].replace(ice).astype(float)
+        df['cfs'] = df['cfs'].replace(bad).astype(float)
         df['cfs'].interpolate(inplace=True)
 
     return df
